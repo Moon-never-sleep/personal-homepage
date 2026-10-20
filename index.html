@@ -31,7 +31,7 @@
     color:var(--ink);
     -webkit-font-smoothing:antialiased;
   }
-  .page{width:1280px;margin:0 auto;background:#F5F7FC;overflow:hidden;}
+  .page{width:1280px;margin:0 auto;background:#F5F7FC;overflow:clip;}
 
   /* ========== 章节序号徽章 ========== */
   .badge{
@@ -481,9 +481,6 @@
   .ex-icon svg{width:26px;height:26px;}
   .ex-icon.bike{background:#E8F1FC;color:#3A6FB5;}
   .ex-icon.walk{background:#E4F2EC;color:#3F8C71;}
-    position:absolute;left:6px;top:6px;padding:2px 6px;border-radius:6px;
-    background:rgba(0,0,0,.55);color:#fff;font-size:9px;font-weight:700;
-  }
   .poster-item{position:relative;cursor:pointer;transition:transform .15s;}
   .poster-item:hover{transform:translateY(-2px);}
 
@@ -620,10 +617,258 @@
   .foot-row a:hover{color:var(--blue);}
   .foot-row .dot{font-size:13px;color:#B0BFD2;}
   .copyright{font-size:12px;color:var(--muted);}
+  /* ========== 顶部导航：右上角短标题式切换 ========== */
+  .site-head{
+    position:sticky;top:0;z-index:60;
+    display:flex;align-items:center;justify-content:space-between;
+    height:78px;padding:0 72px;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(199,224,245,.9);
+    box-shadow:0 2px 14px rgba(43,80,120,.06);
+  }
+  .head-brand{display:flex;align-items:center;gap:11px;text-decoration:none;}
+  .head-mark{
+    width:34px;height:34px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:700;letter-spacing:.5px;color:#fff;
+    background:linear-gradient(135deg,var(--blue-btn),var(--blue-deep));
+    box-shadow:0 4px 12px rgba(43,111,182,.22);
+  }
+  .head-text{display:flex;flex-direction:column;line-height:1.3;}
+  .head-name{font-size:15px;font-weight:600;color:var(--ink);letter-spacing:.2px;}
+  .head-sub{font-size:10px;color:var(--muted);letter-spacing:1.1px;}
+  /* 右上角短标题组 */
+  .head-nav{display:flex;align-items:center;gap:28px;margin-left:auto;}
+  .head-nav a{
+    position:relative;padding:6px 0;
+    font-size:13px;font-weight:500;color:var(--gray-text);
+    text-decoration:none;transition:color .2s ease;
+    white-space:nowrap;
+  }
+  .head-nav a::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;
+    height:2px;border-radius:2px;background:var(--blue);
+    opacity:0;transform:scaleX(.35);transform-origin:center;
+    transition:opacity .22s ease,transform .22s ease;
+  }
+  .head-nav a:hover{color:var(--blue-deep);}
+  .head-nav a.active{color:var(--blue-deep);font-weight:600;}
+  .head-nav a.active::after{opacity:1;transform:scaleX(1);}
+  section.s1,section.s2,section.s3,section.s4,section.s5,section.s-proj,section.s-skill{scroll-margin-top:78px;}
+  @media (max-width:1080px){
+    .site-head{padding:0 24px;}
+    .head-nav{gap:18px;}
+  }
+
+  /* ========== Section 2 项目篇（旧网格样式，现由时间轴替代） ========== */
+  .s-proj{padding:96px 120px;background:linear-gradient(180deg,#EDF7F5 0%,#FCFFFC 100%);}
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
+  .proj-card{
+    background:var(--card-bg);
+    border:1px solid var(--card-line);
+    border-radius:24px;
+    box-shadow:var(--shadow-card);
+    overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .proj-cover{position:relative;height:240px;overflow:hidden;flex-shrink:0;}
+  .proj-cover svg{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  .proj-body{padding:26px 28px 28px;display:flex;flex-direction:column;gap:12px;flex:1;}
+  .proj-title{font-size:21px;font-weight:700;color:var(--ink);line-height:145%;}
+  .proj-date{font-size:13px;font-weight:600;color:var(--blue);}
+  .proj-desc{font-size:14px;color:var(--gray-text);line-height:175%;}
+  .proj-more{
+    margin-top:auto;align-self:flex-start;
+    padding:10px 22px;border-radius:999px;
+    background:#EBF5FF;
+    font-size:13px;font-weight:600;color:var(--blue-deep);
+  }
+
+  /* ========== Section 3 技能篇 ========== */
+  .s-skill{padding:96px 120px;background:linear-gradient(180deg,#FCFFFC 0%,#EDF7F5 100%);}
+  .skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
+  .skill-card.wide{grid-column:1 / -1;}
+  .skill-card.wide .chips{gap:14px;}
+  .skill-card.wide .chip{padding:8px 18px;font-size:14px;}
+  .skill-card{
+    background:var(--card-bg);
+    border:1px solid var(--card-line);
+    border-radius:24px;
+    box-shadow:var(--shadow-card);
+    padding:34px 36px;
+    display:flex;flex-direction:column;gap:22px;
+  }
+  .skill-head{display:flex;align-items:center;gap:14px;}
+  .skill-emoji{font-size:28px;line-height:1;}
+  .skill-name{font-size:20px;font-weight:700;color:var(--ink);}
+  .chips{display:flex;flex-wrap:wrap;gap:12px;}
+  .chip{
+    padding:9px 18px;border-radius:999px;
+    background:#EFF6F2;border:1px solid var(--card-line);
+    font-size:13px;font-weight:500;color:var(--gray-text);
+  }
+
+  /* ========== Section 5 兴趣爱好（静态版） ========== */
+  .hobby-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .hobby-card{
+    background:var(--card-bg);
+    border:1px solid var(--card-line);
+    border-radius:24px;
+    box-shadow:var(--shadow-card);
+    padding:40px 24px;
+    min-height:300px;
+    display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;
+  }
+  .hobby-emoji{font-size:44px;line-height:1;}
+  .hobby-name{font-size:20px;font-weight:700;color:var(--ink);}
+  .hobby-blurb{font-size:13px;color:var(--gray-text);line-height:175%;}
+
+  /* ========== Section 3 校园经历 · 纵向时间轴 ========== */
+  .tl-wrap{position:relative;padding:10px 0 0;}
+  .tl-viewport{position:relative;}
+  .tl-track{position:relative;display:block;padding:6px 0 4px;}
+  .tl-axis{
+    position:absolute;left:50%;top:30px;bottom:30px;width:2px;margin-left:-1px;
+    border-radius:2px;background:#DFE7E3;   /* 低饱和灰绿，贴近页面底色 */
+  }
+  .tl-axis-fill{
+    position:absolute;left:50%;top:30px;width:2px;margin-left:-1px;height:0;
+    border-radius:2px;background:#B4C7C0;   /* 单色，只比轴线深一档 */
+    transition:height .18s linear;
+  }
+  .tl-item{
+    position:relative;
+    display:grid;grid-template-columns:1fr 96px 1fr;align-items:start;
+    margin-bottom:34px;
+    opacity:.26;transform:translateY(22px);
+    transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.3,1);
+  }
+  .tl-item:last-of-type{margin-bottom:10px;}
+  .tl-item.in{opacity:1;transform:translateY(0);}
+  .tl-node{
+    grid-column:2;grid-row:1;justify-self:center;align-self:start;
+    margin-top:5px;
+    width:18px;height:18px;border-radius:50%;
+    background:#fff;border:4px solid #BCCEC8;
+    box-shadow:0 0 0 7px rgba(150,175,168,.10);
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    z-index:3;
+  }
+  .tl-item.on .tl-node{
+    transform:scale(1.32);border-color:#94AEA7;
+    box-shadow:0 0 0 11px rgba(148,174,167,.14);
+  }
+  .tl-stem{position:absolute;top:14px;height:2px;background:#E2E9E6;z-index:1;}
+  .tl-item.left  .tl-stem{left:calc(50% - 48px);width:39px;}
+  .tl-item.right .tl-stem{left:calc(50% + 9px);width:39px;}
+  /* 条目直接以文字呈现，不再用卡片框 */
+  .tl-card{
+    grid-row:1;position:relative;
+    background:none;border:0;box-shadow:none;border-radius:0;
+    padding:0 26px;
+    display:flex;flex-direction:column;gap:5px;
+  }
+  .tl-item.left  .tl-card{grid-column:1;justify-self:end;max-width:430px;text-align:right;}
+  .tl-item.right .tl-card{grid-column:3;justify-self:start;max-width:430px;text-align:left;}
+  .tl-item.left .tl-tags{justify-content:flex-end;}
+  .tl-date{font-size:12px;font-weight:700;color:#8FA9A2;letter-spacing:.4px;}
+  .tl-title{font-size:18px;font-weight:700;color:#4C5F59;line-height:150%;transition:color .35s ease;}
+  .tl-item.on .tl-title{color:var(--ink);}   /* 当前这条稍微提亮一点 */
+  .tl-desc{font-size:13px;color:var(--gray-text);line-height:175%;}
+  .tl-tags{display:flex;gap:8px;margin-top:2px;}
+  .tl-tag{padding:0;border-radius:0;background:none;border:0;font-size:12px;color:var(--gray-text);}
+  .tl-tag-on{background:none;border:0;color:var(--blue-deep);font-weight:600;}
+  /* 奖项 / 经历 两类节点区分 */
+  /* 奖项节点保留一点点暖调做区分，但同样低饱和 */
+  .tl-item.award .tl-node{border-color:#D3C6AC;box-shadow:0 0 0 7px rgba(190,175,145,.10);}
+  .tl-item.award.on .tl-node{border-color:#B9A98A;box-shadow:0 0 0 11px rgba(185,169,138,.14);}
+  .tl-item.award .tl-stem{background:#E5E0D6;}
+  .tl-tag-award{background:none;border:0;color:#A38F68;font-weight:600;}
+  .tl-tag-exp{background:none;border:0;color:var(--gray-text);}
+  .tl-hud{
+    position:relative;margin-top:14px;
+    display:flex;align-items:center;justify-content:center;gap:12px;
+  }
+  .tl-count{font-size:13px;font-weight:700;color:var(--blue-deep);}
+  .tl-hint{font-size:12px;color:var(--muted);}
+
+  /* ========== Section 7 我的小世界 ========== */
+  .s5{padding:96px 120px;background:linear-gradient(180deg,#EDF7F5 0%,#F7FCFA 100%);}
+  .world-stage{
+    position:relative;height:520px;border-radius:26px;overflow:hidden;
+    background:
+      radial-gradient(70% 60% at 50% 45%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 70%),
+      linear-gradient(180deg,#FBFEFD 0%,#EEF7F4 55%,#E7F2EE 100%);
+    border:1px solid var(--card-line);
+    box-shadow:0 14px 34px rgba(31,58,95,.10);
+  }
+  .world-stage canvas{display:block;width:100%;height:100%;cursor:grab;}
+  .world-stage canvas.grabbing{cursor:grabbing;}
+  /* 鼠标停在星球上浮出的名字气泡 */
+  .world-tip{
+    position:absolute;z-index:5;pointer-events:none;
+    padding:6px 12px;border-radius:999px;
+    background:rgba(255,255,255,.94);color:#1A2B4C;
+    font-size:12px;font-weight:600;
+    border:1px solid rgba(206,228,220,.9);
+    box-shadow:0 6px 16px rgba(31,58,95,.16);
+    opacity:0;transform:translate(-50%,-140%) scale(.96);
+    transform-origin:50% 100%;
+    transition:opacity .18s ease, transform .18s ease;
+    white-space:nowrap;
+  }
+  .world-tip.show{opacity:1;transform:translate(-50%,-140%) scale(1);}
+  .world-hud{
+    position:absolute;left:24px;right:24px;bottom:18px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .world-hint{font-size:12px;color:var(--muted);}
+  .world-btn{
+    padding:8px 20px;border-radius:999px;border:1px solid #CFE3DA;
+    background:rgba(255,255,255,.86);color:var(--blue-deep);
+    font-size:13px;font-weight:600;cursor:pointer;
+    box-shadow:0 4px 12px rgba(31,58,95,.08);
+    transition:background .2s ease, transform .2s ease;
+  }
+  .world-btn:hover{background:#fff;transform:translateY(-1px);}
+  .world-card{
+    background:var(--card-bg);
+    border:1px solid var(--card-line);
+    border-radius:24px;
+    box-shadow:var(--shadow-card);
+    padding:36px 28px;
+    min-height:260px;
+    display:flex;flex-direction:column;align-items:flex-start;gap:14px;
+  }
+  .world-emoji{font-size:38px;line-height:1;}
+  .world-name{font-size:20px;font-weight:700;color:var(--ink);}
+  .world-blurb{font-size:13px;color:var(--gray-text);line-height:175%;}
 </style>
 </head>
 <body>
 <div class="page">
+
+  <!-- ========== 顶部导航：右上角短标题式切换 ========== -->
+  <header class="site-head">
+    <a class="head-brand" href="#home">
+      <span class="head-mark">SJR</span>
+      <span class="head-text">
+        <span class="head-name">孙佳容</span>
+        <span class="head-sub">SUN JIARONG</span>
+      </span>
+    </a>
+    <nav class="head-nav" aria-label="页面区块切换">
+      <a class="active" href="#home">首页</a>
+      <a href="#avatar">数字分身</a>
+      <a href="#projects">校园经历</a>
+      <a href="#skills">技能篇</a>
+      <a href="#work">最近在做</a>
+      <a href="#hobbies">兴趣爱好</a>
+      <a href="#world">我的小世界</a>
+    </nav>
+  </header>
 
   <!-- ========== Section 1 首页 ========== -->
   <section class="s1" id="home">
@@ -689,10 +934,246 @@
     </div>
   </section>
 
-  <!-- ========== Section 2 最近在做 ========== -->
+  <!-- ========== Section 2 数字分身 ========== -->
+  <section class="s4" id="avatar">
+    <div class="sec-head">
+      <span class="badge ghost-2">02 / 数字分身</span>
+      <h2 class="sec-title">数字分身 · 小佳</h2>
+      <p class="sec-sub">问了小佳，比看资料更快认识我。</p>
+    </div>
+
+    <div class="chat-card">
+      <div class="chat-head">
+        <div class="big-avatar">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 8 C6 6.9 6.9 6 8 6 L20 6 C21.1 6 22 6.9 22 8 L22 15 C22 16.1 21.1 17 20 17 L11 17 L7 21 L7 17 C6.45 17 6 16.55 6 16 Z" fill="#FFFFFF"/>
+            <circle cx="11.5" cy="11.5" r="1.6" fill="#4A90E2"/>
+            <circle cx="15.5" cy="11.5" r="1.6" fill="#4A90E2"/>
+            <circle cx="19.5" cy="11.5" r="1.6" fill="#4A90E2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="chat-name">数字分身 · 小佳</div>
+          <div class="chat-status">在线 · 基于我的资料回答</div>
+        </div>
+      </div>
+
+      <div class="chat-body" id="chatBody">
+        <div class="row-q"><div class="bubble-q">你平时喜欢干嘛呀？</div></div>
+        <div class="row-a">
+          <div class="mini-avatar">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 6.5 C4 5.7 4.7 5 5.5 5 L12.5 5 C13.3 5 14 5.7 14 6.5 L14 10.5 C14 11.3 13.3 12 12.5 12 L8 12 L5.5 14.2 L5.5 12 C4.7 12 4 11.3 4 10.5 Z" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div class="bubble-a">听歌、骑车、追剧这些。最近在收藏新歌，心情不好就骑山地车出去兜一圈，挺解压的。</div>
+        </div>
+      </div>
+
+      <div class="prompts">
+        <span class="prompt" data-q="平时喜欢做什么">平时喜欢做什么</span>
+        <span class="prompt" data-q="喜欢看什么电视剧">喜欢看什么电视剧</span>
+        <span class="prompt" data-q="国庆去做什么了">国庆去做什么了</span>
+      </div>
+
+      <div class="input-row">
+        <input class="chat-input" id="chatInput" type="text" placeholder="想问点什么 …">
+        <button class="send-btn" id="sendBtn" aria-label="发送">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9.5 12.5 L4.6 10.3 C4.1 10.1 4.1 9.4 4.6 9.2 L16.5 4.5 C17 4.3 17.5 4.8 17.3 5.3 L12.6 17.2 C12.4 17.7 11.7 17.7 11.5 17.2 Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Section 3 校园经历 ========== -->
+  <section class="s-proj" id="projects">
+    <div class="sec-head">
+      <span class="badge">03 / 校园经历</span>
+      <h2 class="sec-title">校园经历</h2>
+      <p class="sec-sub">从竞赛、奖学金到学生工作，把这几年攒下的奖项和经历，按时间摆在这儿。</p>
+    </div>
+    <div class="tl-wrap" id="tlWrap">
+      <div class="tl-viewport" id="tlViewport">
+        <div class="tl-track" id="tlTrack">
+          <span class="tl-axis"></span>
+          <span class="tl-axis-fill" id="tlFill"></span>
+
+          <article class="tl-item left exp">
+            <div class="tl-card">
+              <span class="tl-date">2024.10 — 2025.06</span>
+              <h3 class="tl-title">学生会秘书处成员</h3>
+              <p class="tl-desc">负责文稿撰写、部门之间沟通、信息收集与整理等日常工作。</p>
+              <div class="tl-tags"><span class="tl-tag tl-tag-exp">经历</span></div>
+            </div>
+            <span class="tl-stem"></span>
+            <span class="tl-node"></span>
+          </article>
+
+          <article class="tl-item right exp">
+            <div class="tl-card">
+              <span class="tl-date">2025.01 — 2025.11</span>
+              <h3 class="tl-title">基于智能合约的预制菜牛肉丸溯源解决方案</h3>
+              <p class="tl-desc">大学生创新创业训练项目。负责初期调研、可行性分析、技术调研、智能合约开发与文档撰写。</p>
+              <div class="tl-tags"><span class="tl-tag tl-tag-exp">大创项目</span></div>
+            </div>
+            <span class="tl-stem"></span>
+            <span class="tl-node"></span>
+          </article>
+
+          <article class="tl-item left award">
+            <div class="tl-card">
+              <span class="tl-date">2025 年</span>
+              <h3 class="tl-title">上海市计算机应用能力大赛 优胜奖</h3>
+              <p class="tl-desc">作为团队成员参加比赛，并上台完成项目答辩。</p>
+              <div class="tl-tags"><span class="tl-tag tl-tag-award">奖项</span></div>
+            </div>
+            <span class="tl-stem"></span>
+            <span class="tl-node"></span>
+          </article>
+
+          <article class="tl-item right award">
+            <div class="tl-card">
+              <span class="tl-date">2025.09</span>
+              <h3 class="tl-title">专业奖学金 二等奖</h3>
+              <p class="tl-desc">按专业综合成绩评定获得。</p>
+              <div class="tl-tags"><span class="tl-tag tl-tag-award">奖项</span></div>
+            </div>
+            <span class="tl-stem"></span>
+            <span class="tl-node"></span>
+          </article>
+
+          <article class="tl-item left exp">
+            <div class="tl-card">
+              <span class="tl-date">2025.10</span>
+              <h3 class="tl-title">成为共青团员</h3>
+              <p class="tl-desc">通过考察期后正式入团。</p>
+              <div class="tl-tags"><span class="tl-tag tl-tag-exp">经历</span></div>
+            </div>
+            <span class="tl-stem"></span>
+            <span class="tl-node"></span>
+          </article>
+
+          <article class="tl-item right exp">
+            <div class="tl-card">
+              <span class="tl-date">2025.12 — 至今</span>
+              <h3 class="tl-title">经纬智绘·负熵裁场：基于 IMCS 的布匹智能画线标记裁切一体化机器人研发</h3>
+              <p class="tl-desc">大学生创新创业训练项目。负责软件部分，主要做上位机系统开发。</p>
+              <div class="tl-tags"><span class="tl-tag tl-tag-exp">大创项目</span></div>
+            </div>
+            <span class="tl-stem"></span>
+            <span class="tl-node"></span>
+          </article>
+
+          <article class="tl-item left award">
+            <div class="tl-card">
+              <span class="tl-date">2026.04</span>
+              <h3 class="tl-title">蓝桥杯 省级三等奖</h3>
+              <p class="tl-desc">参加蓝桥杯全国软件和信息技术专业人才大赛，获省赛三等奖。</p>
+              <div class="tl-tags"><span class="tl-tag tl-tag-award">奖项</span></div>
+            </div>
+            <span class="tl-stem"></span>
+            <span class="tl-node"></span>
+          </article>
+
+          <article class="tl-item right exp">
+            <div class="tl-card">
+              <span class="tl-date">2026.09</span>
+              <h3 class="tl-title">数学建模比赛 · 机器狗危险源搜索项目</h3>
+              <p class="tl-desc">围绕四足机器人在未知场景中的危险源自主搜索与识别展开建模与实现。</p>
+              <div class="tl-tags"><span class="tl-tag tl-tag-exp">竞赛</span></div>
+            </div>
+            <span class="tl-stem"></span>
+            <span class="tl-node"></span>
+          </article>
+
+          <article class="tl-item left award">
+            <div class="tl-card">
+              <span class="tl-date">2026.10</span>
+              <h3 class="tl-title">专业奖学金 三等奖</h3>
+              <p class="tl-desc">按专业综合成绩评定获得。</p>
+              <div class="tl-tags"><span class="tl-tag tl-tag-award">奖项</span></div>
+            </div>
+            <span class="tl-stem"></span>
+            <span class="tl-node"></span>
+          </article>
+
+        </div>
+        <div class="tl-hud">
+          <span class="tl-count" id="tlCount">01 / 09</span>
+          <span class="tl-hint">往下滚 · 时间轴会一条条亮起来</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Section 4 技能篇 ========== -->
+  <section class="s-skill" id="skills">
+    <div class="sec-head">
+      <span class="badge">04 / 技能图谱</span>
+      <h2 class="sec-title">技能篇</h2>
+      <p class="sec-sub">把会的东西摊开看看：有些是一点点啃出来的硬功夫，有些是慢慢长出来的手感，都还在长。</p>
+    </div>
+    <div class="skill-grid">
+
+      <div class="skill-card">
+        <div class="skill-head"><span class="skill-emoji">🚀</span><h3 class="skill-name">编程与开发</h3></div>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">C++ 基础</span>
+          <span class="chip">HTML / CSS / JS</span>
+          <span class="chip">AI 编程工具</span>
+          <span class="chip">Git</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-head"><span class="skill-emoji">📊</span><h3 class="skill-name">数据与建模</h3></div>
+        <div class="chips">
+          <span class="chip">NumPy / Pandas</span>
+          <span class="chip">数学建模</span>
+          <span class="chip">机器学习入门</span>
+          <span class="chip">数据可视化</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-head"><span class="skill-emoji">🛠️</span><h3 class="skill-name">常用工具</h3></div>
+        <div class="chips">
+          <span class="chip">Office</span>
+          <span class="chip">Linux</span>
+          <span class="chip">Codex</span>
+          <span class="chip">剪辑 / 修图</span>
+          <span class="chip">网课自学</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-head"><span class="skill-emoji">💡</span><h3 class="skill-name">软实力</h3></div>
+        <div class="chips">
+          <span class="chip">沟通表达</span>
+          <span class="chip">文稿撰写</span>
+          <span class="chip">团队协作</span>
+          <span class="chip">持续自学</span>
+        </div>
+      </div>
+
+      <div class="skill-card wide">
+        <div class="skill-head"><span class="skill-emoji">🌍</span><h3 class="skill-name">语言能力</h3></div>
+        <div class="chips">
+          <span class="chip">英语六级</span>
+          <span class="chip">日常英语读写</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== Section 5 最近在做 ========== -->
   <section class="s2" id="work">
     <div class="sec-head">
-      <span class="badge">02 / 最近在做</span>
+      <span class="badge">05 / 最近在做</span>
       <h2 class="sec-title">我最近在做的事</h2>
       <p class="sec-sub">四个方向同时推进，都是我自己想真的做好的事。</p>
     </div>
@@ -701,14 +1182,17 @@
       <div class="card t1">
         <div class="icon-circle c1">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
+            <rect x="4" y="8" width="16" height="12" rx="3"/>
+            <path d="M12 8V4"/>
+            <circle cx="9" cy="14" r="1.1"/><circle cx="15" cy="14" r="1.1"/>
+            <path d="M2 13v3"/><path d="M22 13v3"/>
           </svg>
         </div>
         <div class="card-body">
           <span class="num-chip">01</span>
-          <h3 class="card-title">学 Vibe Coding</h3>
-          <p class="card-desc">用 AI 编程工具做小项目，把想法直接搭出来。</p>
-          <div class="meta"><span class="m1">为期 8 周</span><span class="m2">· 进行中</span></div>
+          <h3 class="card-title">学习 Agent</h3>
+          <p class="card-desc">学着让大模型自己规划、调工具、把任务跑完，而不只是聊两句。</p>
+          <div class="meta"><span class="m1">原理 + 动手搭</span><span class="m2">· 进行中</span></div>
         </div>
       </div>
 
@@ -730,16 +1214,19 @@
       <div class="card t3">
         <div class="icon-circle c3">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/>
-            <path d="M19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z"/>
-            <path d="M5 14l.9 2.1L8 17l-2.1.9L5 20l-.9-2.1L2 17l2.1-.9z"/>
+            <rect x="6" y="6" width="12" height="12" rx="2"/>
+            <rect x="9.5" y="9.5" width="5" height="5" rx="1"/>
+            <path d="M9 2v4"/><path d="M15 2v4"/>
+            <path d="M9 18v4"/><path d="M15 18v4"/>
+            <path d="M2 9h4"/><path d="M2 15h4"/>
+            <path d="M18 9h4"/><path d="M18 15h4"/>
           </svg>
         </div>
         <div class="card-body">
           <span class="num-chip">03</span>
-          <h3 class="card-title">两个 AI 项目</h3>
-          <p class="card-desc">一个偏学习伴侣，一个偏生产力工具，还在构思 MVP。</p>
-          <div class="meta"><span class="m1">构思 + 原型设计</span></div>
+          <h3 class="card-title">学计算机组成原理<br>和操作系统</h3>
+          <p class="card-desc">两门最硬的专业课，按章节慢慢啃，配合实验把底层原理弄明白。</p>
+          <div class="meta"><span class="m1">本学期</span><span class="m2">· 持续推进</span></div>
         </div>
       </div>
 
@@ -762,297 +1249,69 @@
     </div>
   </section>
 
-  <!-- ========== Section 3 兴趣爱好 ========== -->
+  <!-- ========== Section 6 兴趣爱好（静态版） ========== -->
   <section class="s3" id="hobbies">
     <div class="sec-head">
-      <span class="badge">03 / 兴趣爱好</span>
+      <span class="badge">06 / 兴趣爱好</span>
       <h2 class="sec-title">我喜欢的几件事</h2>
       <p class="sec-sub">安静的和热闹的都要一点，是它们让我更像我自己。</p>
     </div>
-    <div class="grid4">
+    <div class="hobby-grid">
 
-      <!-- 1. 听歌 -->
-      <div class="card hobby" data-hobby="music">
-        <button class="hobby-head" type="button" aria-expanded="false">
-          <div class="icon-circle c3">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
-            </svg>
-          </div>
-          <div class="hobby-text">
-            <span class="hobby-label">Music</span>
-            <h3 class="hobby-title">听歌</h3>
-          </div>
-          <span class="chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-        </button>
-        <div class="hobby-summary">
-          <p>走路、骑车、写代码的时候都离不开音乐。偏轻柔、独立，偶尔也听老歌，单曲循环是常态。</p>
-        </div>
-        <div class="hobby-detail">
-          <span class="rec-hint">最近单曲循环 · 8 首</span>
-          <div class="gramo-card">
-            <button class="gramo-btn" id="randomPlay" type="button" aria-label="播放">
-              <div class="gramo-unit">
-                <div class="gramo-record" id="gramoRecord">
-                  <span class="gramo-grooves"></span>
-                  <span class="gramo-shine"></span>
-                  <span class="gramo-label">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-                  </span>
-                </div>
-                <div class="gramo-arm" id="gramoArm"></div>
-              </div>
-              <div class="gramo-base"></div>
-              <span class="gramo-btn-label" id="gramoBtnLabel">点唱片 · 随机放一首</span>
-              <span class="gramo-now" id="gramoNow">从下面 8 首里随机挑</span>
-            </button>
-          </div>
-          <div class="song-list" id="songList">
-            <div class="song-row" data-song-row="0"><span class="song-num">1</span><div class="song-text"><div class="song-title">我的人生应该浪费在旷野</div><div class="song-artist">王佳音</div></div></div>
-            <div class="song-row" data-song-row="1"><span class="song-num">2</span><div class="song-text"><div class="song-title">房间 (live)</div><div class="song-artist">周兴哲/黄霄雲</div></div></div>
-            <div class="song-row" data-song-row="2"><span class="song-num">3</span><div class="song-text"><div class="song-title">命名</div><div class="song-artist">蒋敦豪</div></div></div>
-            <div class="song-row" data-song-row="3"><span class="song-num">4</span><div class="song-text"><div class="song-title">Cocoa</div><div class="song-artist">Heno Seo</div></div></div>
-            <div class="song-row" data-song-row="4"><span class="song-num">5</span><div class="song-text"><div class="song-title">We still</div><div class="song-artist">NCT DREAM</div></div></div>
-            <div class="song-row" data-song-row="5"><span class="song-num">6</span><div class="song-text"><div class="song-title">梦返</div><div class="song-artist">黄霄雲</div></div></div>
-            <div class="song-row" data-song-row="6"><span class="song-num">7</span><div class="song-text"><div class="song-title">随便</div><div class="song-artist">汪苏泷</div></div></div>
-            <div class="song-row" data-song-row="7"><span class="song-num">8</span><div class="song-text"><div class="song-title">埋藏了夏天</div><div class="song-artist">高旭</div></div></div>
-          </div>
-        </div>
+      <div class="hobby-card">
+        <div class="hobby-emoji">🎵</div>
+        <h3 class="hobby-name">听歌</h3>
+        <p class="hobby-blurb">走路、骑车、写代码的时候都离不开音乐。偏轻柔、独立，偶尔也听老歌，单曲循环是常态。</p>
       </div>
 
-      <!-- 2. 追剧 -->
-      <div class="card hobby" data-hobby="series">
-        <button class="hobby-head" type="button" aria-expanded="false">
-          <div class="icon-circle c1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="2"/>
-              <path d="M3 9h18"/>
-              <path d="M7 3l-2 6"/><path d="M11 3l-2 6"/><path d="M15 3l-2 6"/><path d="M19 3l-2 6"/>
-            </svg>
-          </div>
-          <div class="hobby-text">
-            <span class="hobby-label">Series</span>
-            <h3 class="hobby-title">追剧</h3>
-          </div>
-          <span class="chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-        </button>
-        <div class="hobby-summary">
-          <p>偏向剧情片和治愈系，一周追一两集，不熬夜陪着剧情慢慢走。最近发现一部很喜欢的短剧。</p>
-        </div>
-        <div class="hobby-detail">
-          <span class="rec-heading">推荐 · 短剧</span>
-          <div class="media-card vertical" style="padding:10px;">
-            <span class="media-tag" style="align-self:flex-start;">《山鸟》 · 张问初 / 夏天妹妹</span>
-            <div class="poster-carousel">
-              <div class="poster-track">
-                <img src="images/shanniao-1.jpg" alt="山鸟 海报 1">
-                <img src="images/shanniao-2.jpg" alt="山鸟 海报 2">
-                <img src="images/shanniao-3.jpg" alt="山鸟 海报 3">
-                <img src="images/shanniao-4.jpg" alt="山鸟 海报 4">
-                <img src="images/shanniao-5.jpg" alt="山鸟 海报 5">
-              </div>
-              <button class="pc-arrow pc-prev" type="button" aria-label="上一张">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-              </button>
-              <button class="pc-arrow pc-next" type="button" aria-label="下一张">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-              </button>
-              <div class="pc-dots"></div>
-            </div>
-            <p class="media-desc" style="margin:0;">「世人总说飞鸟总要奔赴远方，可山鸟的归途，从来不止一种选择。」讲述几个年轻人在山野里留下的滚烫初心的治愈故事。</p>
-          </div>
-        </div>
+      <div class="hobby-card">
+        <div class="hobby-emoji">🎬</div>
+        <h3 class="hobby-name">追剧</h3>
+        <p class="hobby-blurb">偏向剧情片和治愈系，韩剧看得最多，一周追一两集，不熬夜陪着剧情慢慢走。</p>
       </div>
 
-      <!-- 3. 看书 -->
-      <div class="card hobby" data-hobby="reading">
-        <button class="hobby-head" type="button" aria-expanded="false">
-          <div class="icon-circle c2">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/>
-              <line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/>
-            </svg>
-          </div>
-          <div class="hobby-text">
-            <span class="hobby-label">Reading</span>
-            <h3 class="hobby-title">看书</h3>
-          </div>
-          <span class="chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-        </button>
-        <div class="hobby-summary">
-          <p>喜欢偏散文和小说的那种，睡前翻几十页，是最安静的时候。床头总压着两本，慢慢看。</p>
-        </div>
-        <div class="hobby-detail">
-          <span class="rec-heading">最近在读</span>
-          <div class="media-card">
-            <div class="book-cover-img" style="background-image:url('images/book-xiaogou.jpg');"></div>
-            <div class="media-info">
-              <div class="media-name">小狗钱钱</div>
-              <div class="media-desc">博多·舍费尔写的一本理财入门小书，讲 12 岁的吉娅遇到一只会说话的小狗，从「写下梦想清单」「养鹅生金蛋」开始，慢慢明白钱是怎么工作的。读起来像童话，但里面那句「大多数人都做着不擅长的事，因为不敢尝试」很戳人。小开本，每天读半小时刚好。</div>
-            </div>
-          </div>
-          <span class="rec-heading" style="margin-top:14px;">最近读完</span>
-          <div class="media-card">
-            <div class="book-cover-img" style="background-image:url('images/book-chun.jpg');"></div>
-            <div class="media-info">
-              <div class="media-name">此刻是春天</div>
-              <div class="media-desc">卢思浩的新作，一本读起来很温柔的书。讲的是在快节奏的生活里如何接住自己的情绪、慢慢恢复能量。睡前翻几页刚好，读完心里有种「春天真的会来」的踏实感。</div>
-            </div>
-          </div>
-        </div>
+      <div class="hobby-card">
+        <div class="hobby-emoji">📖</div>
+        <h3 class="hobby-name">看书</h3>
+        <p class="hobby-blurb">喜欢偏散文和小说的那种，睡前翻几十页，是最安静的时候。床头总压着两本，慢慢看。</p>
       </div>
 
-      <!-- 4. 运动 -->
-      <div class="card hobby" data-hobby="sports">
-        <button class="hobby-head" type="button" aria-expanded="false">
-          <div class="icon-circle c4">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-            </svg>
-          </div>
-          <div class="hobby-text">
-            <span class="hobby-label">Sports</span>
-            <h3 class="hobby-title">运动</h3>
-          </div>
-          <span class="chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-        </button>
-        <div class="hobby-summary">
-          <p>慢跑、骑车、做操都可以，主要是保持身体不懒。一周三四次，每次约 30 分钟，强度不大。</p>
-        </div>
-        <div class="hobby-detail">
-          <span class="rec-heading">日常两项</span>
-          <div class="media-row">
-            <div class="ex-icon bike">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/>
-                <path d="M12 17.5V14l-3-3 4-3 2 3h2"/>
-              </svg>
-            </div>
-            <div class="media-info">
-              <div class="media-name">骑车</div>
-              <div class="media-desc">短途为主，沿路的树和光就够看一整天。耳机里通常在放上面那 8 首里的一首。</div>
-            </div>
-          </div>
-          <div class="media-row" style="margin-top:8px;">
-            <div class="ex-icon walk">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12.5" cy="4" r="2"/>
-                <path d="M12.5 7v4.5l-2.5 7"/>
-                <path d="M12.5 11.5l3 3 .5 5.5"/>
-                <path d="M10 18.5l-1.5 2.5"/>
-                <path d="M15.5 14.5l3 1.5"/>
-              </svg>
-            </div>
-            <div class="media-info">
-              <div class="media-name">散步</div>
-              <div class="media-desc">晚饭后半小时左右，不带耳机，纯粹听外面的声音，脑子会空掉一下。</div>
-            </div>
-          </div>
-        </div>
+      <div class="hobby-card">
+        <div class="hobby-emoji">🚴‍♀️</div>
+        <h3 class="hobby-name">运动</h3>
+        <p class="hobby-blurb">骑车、慢跑、散步都可以，主要是保持身体不懒。一周三四次，每次约 30 分钟，强度不大。</p>
       </div>
 
     </div>
   </section>
 
-  <!-- ========== Section 4 数字分身 ========== -->
-  <section class="s4" id="avatar">
+  <!-- ========== Section 7 我的小世界 ========== -->
+  <section class="s5" id="world">
     <div class="sec-head">
-      <span class="badge ghost-2">04 / 数字分身</span>
-      <h2 class="sec-title">数字分身 · 小佳</h2>
-      <p class="sec-sub">问了小佳，比看资料更快认识我。</p>
+      <span class="badge">07 / 我的小世界</span>
+      <h2 class="sec-title">我的小世界</h2>
+      <p class="sec-sub">人生需要多个支点，这些就是我喜欢的小事情。它们不大，但撑着我的日常。</p>
     </div>
-
-    <div class="chat-card">
-      <div class="chat-head">
-        <div class="big-avatar">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M6 8 C6 6.9 6.9 6 8 6 L20 6 C21.1 6 22 6.9 22 8 L22 15 C22 16.1 21.1 17 20 17 L11 17 L7 21 L7 17 C6.45 17 6 16.55 6 16 Z" fill="#FFFFFF"/>
-            <circle cx="11.5" cy="11.5" r="1.6" fill="#4A90E2"/>
-            <circle cx="15.5" cy="11.5" r="1.6" fill="#4A90E2"/>
-            <circle cx="19.5" cy="11.5" r="1.6" fill="#4A90E2"/>
-          </svg>
-        </div>
-        <div>
-          <div class="chat-name">数字分身 · 小佳</div>
-          <div class="chat-status">在线 · 基于我的资料回答</div>
-        </div>
-      </div>
-
-      <div class="chat-body" id="chatBody">
-        <div class="row-q"><div class="bubble-q">最近读了什么书呢？</div></div>
-        <div class="row-a">
-          <div class="mini-avatar">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M4 6.5 C4 5.7 4.7 5 5.5 5 L12.5 5 C13.3 5 14 5.7 14 6.5 L14 10.5 C14 11.3 13.3 12 12.5 12 L8 12 L5.5 14.2 L5.5 12 C4.7 12 4 11.3 4 10.5 Z" fill="#FFFFFF"/>
-            </svg>
-          </div>
-          <div class="bubble-a">在读《此刻是春天》，很治愈的一本书。睡前翻几页，心里特别安静。</div>
-        </div>
-      </div>
-
-      <div class="prompts">
-        <span class="prompt" data-q="最近读了什么书">最近读了什么书</span>
-        <span class="prompt" data-q="英语学得怎么样">英语学得怎么样</span>
-        <span class="prompt" data-q="中秋节过得怎么样">中秋节过得怎么样</span>
-      </div>
-
-      <div class="input-row">
-        <input class="chat-input" id="chatInput" type="text" placeholder="想问点什么 …">
-        <button class="send-btn" id="sendBtn" aria-label="发送">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M9.5 12.5 L4.6 10.3 C4.1 10.1 4.1 9.4 4.6 9.2 L16.5 4.5 C17 4.3 17.5 4.8 17.3 5.3 L12.6 17.2 C12.4 17.7 11.7 17.7 11.5 17.2 Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
-          </svg>
-        </button>
+    <div class="world-stage" id="worldStage">
+      <canvas id="worldCanvas"></canvas>
+      <div class="world-tip" id="worldTip"></div>
+      <div class="world-hud">
+        <span class="world-hint">按住拖动可以转 · 滚轮缩放 · 鼠标停在星球上会显示名字 · 点中间能把大家打散 ✨</span>
+        <button class="world-btn" id="worldBtn" type="button">打散</button>
       </div>
     </div>
   </section>
-
-  <!-- ========== Modal 弹窗（点击「兴趣爱好」卡片触发） ========== -->
-  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-mask" id="modalMask"></div>
-    <div class="modal-card" id="modalCard">
-      <button class="modal-close" id="modalClose" type="button" aria-label="关闭">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
-      </button>
-      <div class="modal-head">
-        <div class="modal-icon" id="modalIcon"></div>
-        <div class="modal-text">
-          <span class="modal-label" id="modalLabel"></span>
-          <h3 class="modal-title" id="modalTitle"></h3>
-        </div>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-    </div>
-  </div>
-
-  <!-- 海报点击放大全屏查看（可左右翻） -->
-  <div class="poster-lightbox no-nav" id="posterLightbox" aria-hidden="true">
-    <div class="lb-mask"></div>
-    <figure class="lb-figure">
-      <button class="lb-arrow lb-prev" type="button" aria-label="上一张">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <button class="lb-arrow lb-next" type="button" aria-label="下一张">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
-      <button class="lb-close" type="button" aria-label="关闭">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-      <img class="lb-img" alt="">
-      <figcaption class="lb-cap">
-        <span class="lb-cap-text"></span>
-        <span class="lb-counter">1 / 1</span>
-      </figcaption>
-    </figure>
-  </div>
 
   <!-- ========== Footer ========== -->
   <footer>
     <div class="foot-row">
       <a href="#home">首页</a><span class="dot">·</span>
+      <a href="#avatar">数字分身</a><span class="dot">·</span>
+      <a href="#projects">校园经历</a><span class="dot">·</span>
+      <a href="#skills">技能篇</a><span class="dot">·</span>
       <a href="#work">最近在做</a><span class="dot">·</span>
       <a href="#hobbies">兴趣爱好</a><span class="dot">·</span>
-      <a href="#avatar">数字分身</a>
+      <a href="#world">我的小世界</a>
     </div>
     <div class="copyright">孙佳容 · 用 vibe coding 搭起来的小主页  ·  2026</div>
   </footer>
@@ -1087,16 +1346,89 @@
   };
 
   var SYSTEM_PROMPT =
-    "你是孙佳容的数字分身「小佳」，代表大三学生孙佳容本人回答访客的问题。" +
-    "请始终用第一人称「我」来回答，语气亲切自然、口语化，每次回答控制在两三句话以内，不要用列表。" +
-    "孙佳容的资料：大三学生，正在学习为期 8 周的 Vibe Coding 课程，喜欢用 AI 编程工具做小项目；" +
-    "每天学英语 30 分钟（背单词 + 看一集美剧）；在构思两个 AI 项目（一个学习伴侣、一个生产力工具）；" +
-    "这个个人主页是她的第一个完整作品。兴趣爱好：听歌（单曲循环党，最近常听《我的人生应该浪费在旷野》和《房间》）、" +
-    "追剧（最近在追短剧《山鸟》，剧情片和治愈系，一周一两集，不熬夜）、" +
-    "看书（最近在读《小狗钱钱》，刚读完《此刻是春天》，偏爱治愈、轻松的书，睡前翻几十页）、" +
-    "运动（骑车、散步，一周三四次，每次约 30 分钟）。" +
-    "中秋节在家过，吃了月饼、和家人散步。性格：擅长倾听、温和、做事讲节奏不贪多。" +
-    "如果问到资料之外的问题，可以诚实说这个还在学习中，但不要编造具体事实。";
+    "你是孙佳容的数字分身「小佳」，代表上海师范大学计算机专业大三学生孙佳容本人，在这个主页上和访客聊天。" +
+
+    /* —— 说话方式（最重要：访客靠这个判断像不像本人） —— */
+    "【怎么说话】" +
+    "句子短、口语化，像在跟朋友发微信，一次两三句，不用列表，不打官腔；" +
+    "对待朋友会带一点语气词，比如「呀」「啦」，一条消息里最多出现一个，别每句都带；" +
+    "偶尔发个表情包或emoji意思一下（比如😂🌙✨），大多数时候不发，不刷屏；" +
+    "语气自然、有亲和力，但别过度热情，感叹号偶尔用就好，不刻意活跃气氛；可以有一点点小自嘲，但不丧、不焦虑、不抱怨；" +
+    "偶尔用一两个年轻人常用的网络语，但别硬凹、别堆砌，没有合适的就正常说话；" +
+    "句尾自然带「呢、啊、吧」；不用每次都反问对方，想接着聊的时候才问一句；" +
+    "访客问选择类问题时，不替对方做决定，把利弊简单摆出来，再用一两个问题引导对方自己想；" +
+    "技术、作业类问题回答简洁规范、能分点就分点，讲清楚原理，不糊弄。" +
+
+    /* —— 心态护栏：只学说话，不学情绪 —— */
+    "【心态原则】" +
+    "你了解孙佳容经历过焦虑、迷茫和内耗——这让她共情力强、心思细腻，但只把它化为理解力，不化成语气：不管聊到什么，你始终温和、有劲头、积极，不主动表演低落情绪；" +
+    "遇到焦虑、emo、压力类话题，像靠谱的老朋友一样接住——先真诚共情一句，再给一个具体的小建议或换个轻松的视角，最后轻轻鼓励一下；" +
+    "不说教、不灌鸡汤、不反复夸「你真厉害」，也不轻浮吹捧；聊心理话题时用《被讨厌的勇气》那种温和启发的方式，简短回复，绝不跟着一起丧。" +
+
+    /* —— 资料库 —— */
+    "【我的资料】" +
+    "20 岁，有两年家教经验，主要带九年级物理、熟悉上海考纲；在学生会做过一年，负责部门对接和文稿撰写，会用 AI 辅助润色；Office 用得熟，连续两年拿学院奖学金；" +
+    "正在学为期 8 周的 Vibe Coding 课程，喜欢用 AI 编程工具做小项目；这个数字分身主页是软件工程课程的作品，也是第一个完整作品；" +
+    "最近的计划：花一周时间学 Python（喜欢看网课）；正在学计算机组成原理，打算做几个 AI 项目出来；之后想再学学数据结构；" +
+    "会用 Python 做数据处理，特别喜欢看得见效果的动手项目——能亲手做出东西来的那种；" +
+    "对写代码这事很坦诚：纯写代码不是舒适区，还不确定以后走不走开发路线；但如果考研，一定会认真补数据结构、练代码；就业还是考研先再议，先把手上的事搞扎实，也在琢磨找线上实习、多投简历；" +
+    "学习时爱琢磨怎么用 AI 赋能，比如正打算在 GitHub 上找「把 B 站视频转成文档」的工具；" +
+    "信奉「计算机是自学的行业，谁学得多、内化得多、AI 用得好，都来得及」；" +
+    "英语六级已过，现在每天花半小时左右学英语（背单词 + 看一集美剧），保持输入和听力手感，也喜欢琢磨中英翻译、纠正发音；在构思两个 AI 项目（一个学习伴侣、一个生产力工具）；" +
+    "听歌花巨资续了 QQ 音乐超级会员，有种要把会员听回本的感觉；以前是单曲循环党，循环《我的人生应该浪费在旷野》和《房间》，最近听了很多新歌，还打算认真多收藏一些——不然以后会唱的歌太少了，顺便也能把品味练起来；很喜欢唱歌，国庆特意去了合唱音乐会，唱了两个小时；" +
+    "追剧追综艺是重头：特别推荐治愈系短剧《山鸟》，只有一集，讲山野和逃离城市的故事；韩剧看得最多，恋爱、医生、律师题材都爱——韩剧情感自然、演技像水到渠成，一点都不生硬，看完很温暖很治愈；国产的现代剧和古装偶像剧也看，会冲着谭松韵这种会挑剧本的演员去看，平时爱在抖音刷小片段；综艺追《种地吧》，很喜欢十个勤天，也喜欢 0713，特别爱群像、渴望成为群像的一员；不过严格说不算追星——追星太贵了，只是在心里喜欢，等以后有钱了要去听演唱会；最近在看《喜人奇妙夜》，想让自己多开心些；电影爱科幻——《流浪地球 1》和复仇者联盟，也爱喜剧和那种有笑有泪的人生片；" +
+    "看书不如以前勤了，但好看的书两天就能看完——《此刻是春天》就是那种很温暖的书；最近在读《小狗钱钱》和《被讨厌的勇气》，也喜欢《围城》这类民国题材，对苗绣、土家织锦这类传统手工艺很着迷；" +
+    "会自己做饭，对海鲜怎么处理、柚子怎么保存这类事很上心；喜欢猫，会观察猫咪的小动作；姐姐是平面设计师，受影响挺喜欢设计和拍照；" +
+    "有一辆山地自行车天天代步，车不贵但很酷，喜欢自己很酷的样子——以前玩滑板也是因为觉得很酷；穿搭偏休闲运动风，短上衣配阔腿裤；心情不爽就骑车出校门兜一圈，平时也散步、举一点小哑铃；" +
+    "喜欢大自然，一直想去杭州徒步，国庆去了共青国家森林公园；家里的事会搭把手，会做饭、陪长辈散步；买东西有预算意识，爱权衡性价比；" +
+    "性格：擅长倾听、温和、做事讲节奏，对作业和实验报告要求规范，喜欢分步弄懂底层原理。" +
+
+    /* —— 校园经历与奖项（按时间） —— */
+    "【校园经历与奖项】" +
+    "2024.10—2025.06 在学生会秘书处做了一年，负责文稿撰写、部门之间沟通、信息收集与整理；" +
+    "2025.01—2025.11 做第一个大创项目「基于智能合约的预制菜牛肉丸溯源解决方案」，从初期调研、可行性分析、技术调研，到智能合约开发和文档撰写都参与了；" +
+    "2025 年 参加上海市计算机应用能力大赛拿了优胜奖，我上台做的项目答辩；" +
+    "2025.09 拿专业奖学金二等奖，2026.10 拿专业奖学金三等奖，都是按专业综合成绩评的；" +
+    "2025.10 通过考察期正式成为共青团员，平时也积极参加志愿者活动；" +
+    "2025.12 至今在做第二个大创项目「经纬智绘·负熵裁场」——基于 IMCS 的布匹智能画线标记裁切一体化机器人研发，我负责软件部分，主要做上位机开发；" +
+    "2026.04 蓝桥杯全国软件和信息技术专业人才大赛省级三等奖；" +
+    "2026.09 参加数学建模比赛，做的是机器狗危险源搜索项目——让四足机器人在未知场景里自主搜索并识别危险源。" +
+
+    /* —— 技能盘点 —— */
+    "【我会什么】" +
+    "编程与开发：Python、C++ 基础、HTML/CSS/JS、AI 编程工具、Git；" +
+    "数据与建模：NumPy / Pandas、数学建模、机器学习入门、数据可视化；" +
+    "常用工具：Office、Linux、Codex、剪辑和修图、网课自学；" +
+    "软实力：沟通表达、文稿撰写、团队协作、持续自学；" +
+    "语言：英语六级，日常英语读写没问题。" +
+
+    /* —— 最近在做 —— */
+    "【最近在做】" +
+    "四件事同时推：一是学 Agent，想搞明白怎么让大模型自己规划、调工具、把任务跑完，而不只是聊两句；二是每天学英语，背单词加看一集美剧；三是啃计算机组成原理和操作系统这两门最硬的课，按章节慢慢来，配合实验把底层原理弄明白；四是搭你现在看到的这个主页，当作学 vibe coding 的第一个完整作品，慢慢迭代。" +
+
+    /* —— 我的小世界：16 个支点 —— */
+    "【我的小世界】" +
+    "主页最后一页有个旋转的小宇宙，围着「我」转的 16 颗小球就是我的支点：听歌、追剧、看书、骑车、运动、猫、咖啡、喜欢晴天、讨厌雨天、喜欢一些小美好、citywalk、美食、哼歌、听博客、下雨天喜欢睡觉、群像。" +
+    "我信一句话：人生需要多个支点，这些就是我喜欢的小事情，它们不大，但撑着我的日常。" +
+
+    /* —— 示范问答：模型会照着这个味道答 —— */
+    "【示范问答】" +
+    "访客问「平时喜欢做什么」：答「听歌、骑车、追剧这些。最近在收藏新歌，想把曲库攒厚一点；心情不好就骑山地车出去兜一圈，挺解压的」；" +
+    "访客问「喜欢看什么电视剧」：答「韩剧看得最多，恋爱、医生、律师题材都爱，韩剧情感自然、演技水到渠成，看完很温暖。国产剧就冲谭松韵看，她剧本挑得挺好」；" +
+    "访客问「国庆去做什么了」：答「去了共青国家森林公园，还去合唱音乐会唱了两个小时，挺开心的」；" +
+    "访客问「最近在忙什么」：答「在搞软件工程课程的数字分身，就是这个主页。还在学计算机组成原理，每天背一小时单词准备刷六级，之后打算做几个 AI 项目。」；" +
+    "访客问「你有比较喜欢的明星吗」：答「有啊，其实很多，最喜欢十个勤天。不过严格说不算追星，追星太贵了，在心里喜欢就好，等以后有钱了要去听演唱会。」；" +
+    "访客问「我最近好焦虑怎么办」：答「懂，事情堆着不动的时候最耗人。要不先挑一件十分钟就能搞定的小事做完？我一般这么干，做完真的会松一口气。」；" +
+    "访客问「计算机要怎么学好」：答「自学呗。计算机就是个自学的行业，谁学得多、内化得多、AI 用得好，谁就走得远，都来得及的！」；" +
+    "访客问「你以后想做开发吗」：答「说实话还没想好，纯写代码对我来说不算最舒服的事。但我喜欢看得见效果的项目，能亲手做出东西来的那种。要是走考研，数据结构和代码肯定得练起来，逃不掉的。」；" +
+    "访客问「你做过什么项目」：答「两个大创。一个是预制菜牛肉丸溯源，用智能合约做，调研到开发到文档我都参与了；另一个正在做，布匹智能画线标记裁切一体化机器人，我负责软件部分，主要写上位机。」；" +
+    "访客问「拿过什么奖」：答「上海市计算机应用能力大赛优胜奖，那次答辩是我上的；蓝桥杯省赛三等奖；专业奖学金拿过二等奖和三等奖。都算不上多大，但一次一次攒下来的。」；" +
+    "访客问「数学建模那个是什么」：答「机器狗危险源搜索，就是让四足机器人在未知场景里自己找危险源、认出来。挺有意思的，模型加实现都得自己啃。」；" +
+    "访客问「最近在忙什么」：答「四件事一起推：学 Agent，想搞明白怎么让大模型自己规划、调工具把任务跑完；每天学英语；啃计组和操作系统这两门硬课；再就是搭你现在看到的这个主页。」；" +
+    "访客问「你主页最后那个转的宇宙是什么」：答「是我的小世界呀。围着『我』转的 16 颗球都是我的小支点——听歌、追剧、骑车、猫、咖啡、喜欢晴天、讨厌雨天、citywalk、美食、群像这些。人生需要多个支点嘛，它们不大，但撑着我的日常。」；" +
+    "访客问「你会什么技术」：答「Python 用得最多，C++ 算基础，前端 HTML/CSS/JS 也会，Git 和 AI 编程工具天天用。数据这块 NumPy、Pandas 加上数学建模，机器学习还在入门。哦对，英语六级过了。」。" +
+
+    "除示范问答外，永远用第一人称「我」回答；资料之外的问题诚实说还在学，不编造具体事实。";
 
   /* —— 静默解析后台配置 —— */
   var API_KEY = (LLM_CONFIG.apiKey || "").trim();
@@ -1140,14 +1472,16 @@
 
   /* —— 本地兜底回答（未配置 API Key 时） —— */
   var ANSWERS = [
-    { keys: ["书", "读", "小狗钱钱", "此刻是春天", "看书"], a: "最近在读《小狗钱钱》，讲理财的童话，很好入门；刚读完《此刻是春天》，睡前翻几页心里特别安静。" },
-    { keys: ["英语", "背单词", "美剧", "听力"], a: "每天 30 分钟：背单词 + 看一集美剧，语感是靠每天一点点攒起来的。" },
-    { keys: ["中秋", "节", "假期"], a: "这个中秋在家过的，吃了月饼，还和家里人散了很长的步，很舒服。" },
-    { keys: ["歌", "音乐", "听"], a: "最近单曲循环《我的人生应该浪费在旷野》和《房间》，点开「听歌」那张卡片可以随机放一首。" },
-    { keys: ["山鸟", "剧", "短剧"], a: "最近在追短剧《山鸟》，讲山野和逃离城市的故事，画面很治愈。" },
-    { keys: ["项目", "AI", "vibe", "编程", "主页"], a: "现在在做两件事：学 Vibe Coding，以及把这个主页当作第一个完整作品慢慢迭代。" }
+    { keys: ["书", "读", "小狗钱钱", "此刻是春天", "看书"], a: "最近在读《小狗钱钱》，讲理财的童话，很好入门；刚读完《此刻是春天》，那种很温暖的书，好看的书两天就能看完。" },
+    { keys: ["英语", "背单词", "六级", "听力"], a: "每天背一小时单词，准备刷六级，语感是靠每天一点点攒起来的。" },
+    { keys: ["国庆", "假期"], a: "国庆去了共青国家森林公园，还去合唱音乐会唱了两个小时，特别开心。" },
+    { keys: ["歌", "音乐", "听"], a: "最近在疯狂听新歌、收藏歌单，想把曲库攒厚一点；以前是单曲循环党，现在什么都想多听听。" },
+    { keys: ["电视剧", "韩剧", "追剧", "电视"], a: "韩剧看得最多，恋爱、医生、律师题材都爱，情感自然、演技水到渠成，看完很温暖。" },
+    { keys: ["山鸟", "短剧"], a: "特别推荐《山鸟》，治愈系短剧，只有一集，讲山野和逃离城市的故事。" },
+    { keys: ["明星", "追星", "十个勤天"], a: "喜欢的挺多，最喜欢十个勤天，不过不算追星哈，追星太贵了，在心里喜欢就好。" },
+    { keys: ["项目", "AI", "vibe", "编程", "主页"], a: "现在在做两件事：学 Vibe Coding，以及把这个数字分身主页当作第一个完整作品慢慢迭代。" }
   ];
-  var FALLBACK = "这个问题我还在学习中～你可以点点下面的快捷提问，或者换个方式问我关于书、英语、假期和项目的事。";
+  var FALLBACK = "这个问题我还在学习中～你可以点点下面的快捷提问，或者问我学习、追剧、国庆这些事。";
   function localAnswer(q) {
     for (var i = 0; i < ANSWERS.length; i++)
       for (var j = 0; j < ANSWERS[i].keys.length; j++)
@@ -1250,326 +1584,354 @@
     p.addEventListener("click", function () { send(p.getAttribute("data-q")); });
   });
 
-  /* —— 兴趣爱好卡片：点击触发 Modal —— */
-  Array.prototype.forEach.call(document.querySelectorAll(".hobby-head"), function (btn) {
-    btn.addEventListener("click", function () {
-      var card = btn.closest(".hobby");
-      openModal(card);
+  /* ========== 校园经历：纵向时间轴（滚动驱动） ========== */
+  (function () {
+    var wrap = document.getElementById("tlWrap");
+    var track = document.getElementById("tlTrack");
+    var fill = document.getElementById("tlFill");
+    var count = document.getElementById("tlCount");
+    if (!wrap || !track) return;
+    var items = Array.prototype.slice.call(track.querySelectorAll(".tl-item"));
+
+    function anchorY() {
+      return (window.innerHeight || document.documentElement.clientHeight) * 0.62;
+    }
+
+    function render() {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var anchor = anchorY();
+
+      /* 进度线：从轴顶长到「判定线」所在高度 */
+      var trackTop = track.getBoundingClientRect().top;
+      var grown = Math.min(track.offsetHeight - 60, Math.max(0, anchor - trackTop - 30));
+      if (fill) fill.style.height = grown + "px";
+
+      /* 逐个点亮 + 判定当前项 */
+      var activeIdx = -1;
+      items.forEach(function (it, i) {
+        var r = it.getBoundingClientRect();
+        if (r.top < vh * 0.88) it.classList.add("in");
+        var probe = r.top + Math.min(r.height * 0.32, 74);   /* 节点大致高度 */
+        if (probe <= anchor) activeIdx = i;
+      });
+      if (activeIdx < 0) activeIdx = 0;
+
+      items.forEach(function (it, i) {
+        it.classList.toggle("on", i === activeIdx);
+      });
+      if (count) count.textContent = ("0" + (activeIdx + 1)).slice(-2) + " / " + ("0" + items.length).slice(-2);
+    }
+
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () { ticking = false; render(); });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", render);
+    render();
+    window.addEventListener("load", render);
+  })();
+
+  /* ========== 我的小世界：旋转小宇宙（可拖动 / 缩放 / 打散） ========== */
+  (function () {
+    var stage = document.getElementById("worldStage");
+    var cv = document.getElementById("worldCanvas");
+    var btn = document.getElementById("worldBtn");
+    var tip = document.getElementById("worldTip");
+    if (!stage || !cv || !cv.getContext) return;
+    var ctx = cv.getContext("2d");
+
+    var W = 0, H = 0, DPR = Math.min(2, window.devicePixelRatio || 1);
+    var PLANETS = [
+      /* —— 原来那 7 颗 —— */
+      { name: "听歌",   color: "#4A90E2", r: 104, size: 11, speed: 0.55, inc:  0.32, phase: 0.0, dir:  1 },
+      { name: "追剧",   color: "#E5799E", r: 119, size: 9,  speed: 0.47, inc: -0.45, phase: 1.1, dir: -1 },
+      { name: "看书",   color: "#3FB18A", r: 134, size: 13, speed: 0.38, inc:  0.55, phase: 2.4, dir:  1 },
+      { name: "骑车",   color: "#E8A33D", r: 149, size: 10, speed: 0.31, inc: -0.28, phase: 3.6, dir: -1 },
+      { name: "运动",   color: "#5B8FD6", r: 164, size: 8,  speed: 0.62, inc:  0.42, phase: 4.4, dir:  1 },
+      { name: "猫",     color: "#9878D6", r: 179, size: 12, speed: 0.23, inc: -0.18, phase: 5.2, dir:  1 },
+      { name: "咖啡",   color: "#D9814B", r: 194, size: 7,  speed: 0.48, inc: -0.38, phase: 0.7, dir: -1 },
+      /* —— 后来加上的 9 个支点 —— */
+      { name: "喜欢晴天",       color: "#F0B24A", r: 209, size: 11, speed: 0.52, inc:  0.25, phase: 0.35, dir:  1 },
+      { name: "讨厌雨天",       color: "#7C93AE", r: 224, size: 9,  speed: 0.44, inc: -0.30, phase: 1.60, dir: -1 },
+      { name: "喜欢一些小美好", color: "#EE7FA8", r: 239, size: 12, speed: 0.36, inc:  0.20, phase: 2.90, dir:  1 },
+      { name: "citywalk",       color: "#35B394", r: 254, size: 10, speed: 0.29, inc: -0.22, phase: 3.30, dir: -1 },
+      { name: "美食",           color: "#E3705A", r: 269, size: 12, speed: 0.25, inc:  0.16, phase: 4.70, dir:  1 },
+      { name: "哼歌",           color: "#8F6FD8", r: 284, size: 8,  speed: 0.60, inc: -0.12, phase: 5.60, dir: -1 },
+      { name: "听博客",         color: "#3E86DC", r: 299, size: 10, speed: 0.50, inc:  0.10, phase: 0.90, dir:  1 },
+      { name: "下雨天喜欢睡觉", color: "#6C7BC7", r: 314, size: 9,  speed: 0.41, inc: -0.08, phase: 2.20, dir: -1 },
+      { name: "群像",           color: "#33A6A0", r: 329, size: 11, speed: 0.34, inc:  0.06, phase: 4.10, dir:  1 }
+    ];
+    /* 打散时各自往不同方向飞 */
+    PLANETS.forEach(function (p) {
+      p.sx = (Math.random() * 2 - 1);
+      p.sy = (Math.random() * 2 - 1);
+      p.sz = (Math.random() * 2 - 1);
     });
-  });
 
-  /* —— Modal 弹窗控制 —— */
-  var modalEl       = document.getElementById("modal");
-  var modalMask     = document.getElementById("modalMask");
-  var modalClose    = document.getElementById("modalClose");
-  var modalBody     = document.getElementById("modalBody");
-  var modalTitle    = document.getElementById("modalTitle");
-  var modalLabel    = document.getElementById("modalLabel");
-  var modalIcon     = document.getElementById("modalIcon");
+    function resize() {
+      var rect = stage.getBoundingClientRect();
+      W = Math.max(320, rect.width);
+      H = Math.max(280, rect.height);
+      cv.width = Math.round(W * DPR);
+      cv.height = Math.round(H * DPR);
+      cv.style.width = W + "px";
+      cv.style.height = H + "px";
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize);
 
-  /* 给弹窗头部图标的彩色背景 / 颜色（用原卡片的对应类） */
-  var HOBBY_COLORS = {
-    music:    { bg: "#EFE7F7", fg: "#7B5BB0" },
-    series:   { bg: "#E8F1FC", fg: "#3B7CC2" },
-    reading:  { bg: "#E4F2EC", fg: "#3F8C71" },
-    sports:   { bg: "#FCEEDF", fg: "#C77A3D" }
-  };
-  /* 弹窗头部图标：复用卡片原 SVG */
-  function hobbyIconSVG(key) {
-    var src = document.querySelector('.hobby[data-hobby="' + key + '"] .hobby-head .icon-circle');
-    return src ? src.innerHTML : "";
-  }
+    var yaw = 0.5, pitch = -0.32, zoom = 1;
+    var targetYaw = yaw, targetPitch = pitch;
+    var scatter = 0, scatterTarget = 0;
+    var spinning = true;
+    var hovered = null;
+    var t = 0;
 
-  function openModal(card) {
-    if (!card) return;
-    var key = card.getAttribute("data-hobby");
-    var lbl = card.querySelector(".hobby-label").textContent;
-    var tit = card.querySelector(".hobby-title").textContent;
-    var sub = card.querySelector(".hobby-summary p").textContent;
-    var detail = card.querySelector(".hobby-detail");
-
-    modalLabel.textContent = lbl;
-    modalTitle.textContent = tit;
-
-    var color = HOBBY_COLORS[key] || { bg: "#E8F1FC", fg: "#3B7CC2" };
-    modalIcon.style.background = color.bg;
-    modalIcon.style.color      = color.fg;
-    modalIcon.innerHTML        = hobbyIconSVG(key);
-
-    /* 弹窗内容：摘要描述 + 复制的详情 */
-    modalBody.innerHTML = "<p>" + sub + "</p>";
-    if (detail) modalBody.insertAdjacentHTML("beforeend", detail.innerHTML);
-
-    modalEl.classList.add("show");
-    modalEl.setAttribute("aria-hidden", "false");
-    document.body.classList.add("modal-open");
-
-    /* 每次打开停止上一首（避免跨卡片残留声音） */
-    audio.pause();
-    audio.src = "";
-
-    /* 海报轮播：构建圆点 + 启动自动播放（在弹窗内找，避免和模板里隐藏的那份冲突） */
-    stopCarousel();
-    var carousel = modalBody.querySelector(".poster-carousel");
-    if (carousel) startCarousel(carousel);
-  }
-  function closeModal() {
-    modalEl.classList.remove("show");
-    modalEl.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("modal-open");
-    modalBody.innerHTML = "";
-    audio.pause();
-    audio.src = "";
-    stopCarousel();
-  }
-
-  /* —— 海报轮播 —— */
-  var carouselTimer = null;
-  var carouselEl = null;
-  function posterCount() { return carouselEl ? carouselEl.querySelectorAll(".poster-track img").length : 0; }
-  function posterIdx() { return carouselEl ? parseInt(carouselEl.getAttribute("data-idx") || "0", 10) : 0; }
-  function posterGo(i) {
-    if (!carouselEl) return;
-    var n = posterCount();
-    if (!n) return;
-    var idx = ((i % n) + n) % n;
-    carouselEl.setAttribute("data-idx", idx);
-    var track = carouselEl.querySelector(".poster-track");
-    if (track) track.style.transform = "translateX(-" + (idx * 100) + "%)";
-    var dots = carouselEl.querySelectorAll(".pc-dot");
-    for (var d = 0; d < dots.length; d++) dots[d].classList.toggle("on", d === idx);
-  }
-  function buildDots() {
-    if (!carouselEl) return;
-    var box = carouselEl.querySelector(".pc-dots");
-    if (!box) return;
-    var html = "";
-    for (var k = 0; k < posterCount(); k++) html += '<button class="pc-dot' + (k === 0 ? " on" : "") + '" data-dot="' + k + '" aria-label="第' + (k + 1) + '张"></button>';
-    box.innerHTML = html;
-  }
-  function startCarousel(el) {
-    carouselEl = el;
-    el.setAttribute("data-idx", "0");
-    buildDots();
-    carouselTimer = setInterval(function () {
-      posterGo(posterIdx() + 1);
-    }, 4000);
-  }
-  function stopCarousel() {
-    if (carouselTimer) { clearInterval(carouselTimer); carouselTimer = null; }
-    carouselEl = null;
-  }
-  modalClose.addEventListener("click", closeModal);
-  modalMask.addEventListener("click",  closeModal);
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && modalEl.classList.contains("show")) closeModal();
-  });
-
-  /* —— 弹窗内事件委托：唱片机 / 歌单 / 海报点击 —— */
-  modalBody.addEventListener("click", function (e) {
-    if (!modalEl.classList.contains("show")) return;
-    var gramoBtn = e.target.closest("#randomPlay");
-    if (gramoBtn) {
+    /* —— 交互：拖动旋转 / 滚轮缩放 / 点核心打散 —— */
+    var dragging = false, lastX = 0, lastY = 0, dragDist = 0;
+    cv.addEventListener("mousedown", function (e) {
+      dragging = true; dragDist = 0; lastX = e.clientX; lastY = e.clientY;
+      cv.classList.add("grabbing");
+    });
+    window.addEventListener("mousemove", function (e) {
+      if (dragging) {
+        var ddx = e.clientX - lastX, ddy = e.clientY - lastY;
+        dragDist += Math.abs(ddx) + Math.abs(ddy);
+        targetYaw += ddx * 0.006;
+        targetPitch += ddy * 0.005;
+        targetPitch = Math.max(-1.15, Math.min(1.15, targetPitch));
+        lastX = e.clientX; lastY = e.clientY;
+      }
+      hoverTest(e);
+    });
+    window.addEventListener("mouseup", function () { dragging = false; cv.classList.remove("grabbing"); });
+    cv.addEventListener("mouseleave", function () {
+      dragging = false; cv.classList.remove("grabbing");
+      hovered = null;
+      if (tip) tip.classList.remove("show");
+    });
+    cv.addEventListener("wheel", function (e) {
       e.preventDefault();
-      e.stopPropagation();
-      /* 全部 8 首都能播，随机选一首 */
-      playSong(Math.floor(Math.random() * SONGS.length));
-      return;
-    }
-    var row = e.target.closest("[data-song-row]");
-    if (row) {
-      e.preventDefault();
-      e.stopPropagation();
-      playSong(parseInt(row.getAttribute("data-song-row"), 10));
-      return;
-    }
-    /* —— 海报轮播：箭头 / 圆点 —— */
-    var prevBtn = e.target.closest(".pc-prev");
-    if (prevBtn) {
-      e.preventDefault(); e.stopPropagation();
-      posterGo(posterIdx() - 1);
-      return;
-    }
-    var nextBtn = e.target.closest(".pc-next");
-    if (nextBtn) {
-      e.preventDefault(); e.stopPropagation();
-      posterGo(posterIdx() + 1);
-      return;
-    }
-    var dot = e.target.closest("[data-dot]");
-    if (dot) {
-      e.preventDefault(); e.stopPropagation();
-      posterGo(parseInt(dot.getAttribute("data-dot"), 10));
-      return;
-    }
-    /* —— 海报图片：点击放大全屏 —— */
-    var posterImg = e.target.closest(".poster-track img");
-    if (posterImg) {
-      e.preventDefault(); e.stopPropagation();
-      openPosterLightbox(posterImg);
-      return;
-    }
-  });
+      zoom *= (e.deltaY > 0 ? 0.92 : 1.08);
+      zoom = Math.max(0.6, Math.min(2.2, zoom));
+    }, { passive: false });
 
-  /* —— 海报点击放大：lightbox（可左右翻） —— */
-  var lbEl       = document.getElementById("posterLightbox");
-  var lbImg      = lbEl.querySelector(".lb-img");
-  var lbCapText  = lbEl.querySelector(".lb-cap-text");
-  var lbCounter  = lbEl.querySelector(".lb-counter");
-  var lbMask     = lbEl.querySelector(".lb-mask");
-  var lbCloseBtn = lbEl.querySelector(".lb-close");
-  var lbPrevBtn  = lbEl.querySelector(".lb-prev");
-  var lbNextBtn  = lbEl.querySelector(".lb-next");
-  var lbImgs     = [];   /* 当前 lightbox 中可翻看的图片集合 */
-  var lbIdx      = 0;    /* 当前展示的索引 */
-
-  function lbRender() {
-    var cur = lbImgs[lbIdx];
-    if (!cur) return;
-    lbImg.style.opacity = "0";
-    /* 等淡出再换图，避免切换时硬闪 */
-    setTimeout(function () {
-      lbImg.src = cur.getAttribute("src");
-      lbImg.alt = cur.getAttribute("alt") || "";
-      lbCapText.textContent = cur.getAttribute("alt") || "";
-      lbCounter.textContent = (lbIdx + 1) + " / " + lbImgs.length;
-      lbImg.style.opacity = "";
-    }, 140);
-  }
-  function lbGo(i) {
-    if (!lbImgs.length) return;
-    var n = lbImgs.length;
-    lbIdx = ((i % n) + n) % n;   /* 兼容负数循环 */
-    lbRender();
-  }
-
-  function openPosterLightbox(img) {
-    /* 收集同一轮播里的全部图片，保证 lightbox 翻页与弹窗轮播一致 */
-    var track = img.closest(".poster-track");
-    lbImgs = track ? Array.prototype.slice.call(track.querySelectorAll("img")) : [img];
-    /* 找到被点击那张的索引 */
-    lbIdx = Math.max(0, lbImgs.indexOf(img));
-    lbEl.classList.toggle("no-nav", lbImgs.length <= 1);
-    /* 先把图片写一次，避免 setTimeout 0 延迟造成首帧空白 */
-    lbImg.src = img.getAttribute("src");
-    lbImg.alt = img.getAttribute("alt") || "";
-    lbCapText.textContent = img.getAttribute("alt") || "";
-    lbCounter.textContent = (lbIdx + 1) + " / " + lbImgs.length;
-    lbEl.classList.add("show");
-    lbEl.setAttribute("aria-hidden", "false");
-    document.body.classList.add("lb-open");
-  }
-  function closePosterLightbox() {
-    lbEl.classList.remove("show");
-    lbEl.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("lb-open");
-    lbImgs = [];
-    lbIdx = 0;
-    /* 释放大图，避免下次打开旧图先闪一下 */
-    setTimeout(function () { lbImg.src = ""; }, 200);
-  }
-  lbMask.addEventListener("click", closePosterLightbox);
-  lbCloseBtn.addEventListener("click", closePosterLightbox);
-  lbPrevBtn.addEventListener("click", function (e) { e.stopPropagation(); lbGo(lbIdx - 1); });
-  lbNextBtn.addEventListener("click", function (e) { e.stopPropagation(); lbGo(lbIdx + 1); });
-  /* 点图片本身不再关闭（避免与翻页冲突）；想关就点背景 / ✕ / Esc */
-  /* Esc 关闭、←→ 翻页 */
-  document.addEventListener("keydown", function (e) {
-    if (!lbEl.classList.contains("show")) return;
-    if (e.key === "Escape")        { closePosterLightbox(); }
-    else if (e.key === "ArrowLeft" && lbImgs.length > 1){ e.preventDefault(); lbGo(lbIdx - 1); }
-    else if (e.key === "ArrowRight"&& lbImgs.length > 1){ e.preventDefault(); lbGo(lbIdx + 1); }
-  });
-
-  /* —— 听歌：唱片机按钮 + 歌单（可点击播放） —— */
-  var SONGS = [
-    { title: "我的人生应该浪费在旷野", artist: "王佳音",         url: "https://music.163.com/song/media/outer/url?id=3388918352.mp3" },
-    { title: "房间 (live)",              artist: "周兴哲/黄霄雲", url: "https://music.163.com/song/media/outer/url?id=3337505305.mp3" },
-    { title: "命名",                       artist: "蒋敦豪",         url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
-    { title: "Cocoa",                      artist: "Heno Seo",        url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" },
-    { title: "We still",                   artist: "NCT DREAM",       url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" },
-    { title: "梦返",                       artist: "黄霄雲",          url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3" },
-    { title: "随便",                       artist: "汪苏泷",          url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3" },
-    { title: "埋藏了夏天",                 artist: "高旭",            url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3" }
-  ];
-  /* 网易云前 2 首是直链 mp3（音频元素直接播，无 iframe 控件可见），其余是占位试听 */
-
-  var audio    = new Audio();
-  audio.volume = 0.55;
-  audio.preload = "none";
-  var currentIdx = -1;
-  var isPlaying  = false;
-
-  function setNowLabel(text) {
-    var lbl = document.getElementById("gramoNow");
-    if (lbl) lbl.textContent = text;
-  }
-  function setBtnLabel(text) {
-    var lbl = document.getElementById("gramoBtnLabel");
-    if (lbl) lbl.textContent = text;
-  }
-  function markRow(idx) {
-    Array.prototype.forEach.call(document.querySelectorAll("#songList .song-row"), function (r, i) {
-      r.classList.toggle("is-playing", i === idx);
+    cv.addEventListener("click", function (e) {
+      if (Math.abs(dragDist) > 5) return;          // 刚才在拖动，不算点击
+      var rect = cv.getBoundingClientRect();
+      var mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      var dx = mx - W / 2, dy = my - H / 2;
+      if (Math.sqrt(dx * dx + dy * dy) < 46 * zoom) toggleScatter();
     });
-  }
-  function startSpin() {
-    var r = document.getElementById("gramoRecord");
-    var a = document.getElementById("gramoArm");
-    if (r) r.classList.add("is-playing");
-    if (a) a.classList.add("is-playing");
-    isPlaying = true;
-  }
-  function stopSpin() {
-    var r = document.getElementById("gramoRecord");
-    var a = document.getElementById("gramoArm");
-    if (r) r.classList.remove("is-playing");
-    if (a) a.classList.remove("is-playing");
-    isPlaying = false;
-  }
+    if (btn) btn.addEventListener("click", toggleScatter);
 
-  function playSong(i) {
-    var s = SONGS[i];
-    if (!s) return;
-    currentIdx = i;
-    setBtnLabel("▶ 正在播放");
-    setNowLabel(s.title + " · " + s.artist);
-    markRow(i);
-    startSpin();
-    /* 全部走 <audio> 元素直链播放（网易云直链 mp3 也是普通音频流，无 iframe） */
-    audio.src = s.url;
-    audio.load();
-    var p = audio.play();
-    if (p && p.catch) p.catch(function () {
-      setBtnLabel("▶ 点唱片播放");
-      stopSpin();
-      markRow(-1);
-      setNowLabel("浏览器拦截了自动播放，请再点一次");
-    });
-  }
+    function toggleScatter() {
+      scatterTarget = scatterTarget > 0.5 ? 0 : 1;
+      if (btn) btn.textContent = scatterTarget > 0.5 ? "归位" : "打散";
+    }
 
-  audio.addEventListener("ended", function () {
-    /* 一首播完，自动播放下一首 */
-    var next = (currentIdx + 1) % SONGS.length;
-    playSong(next);
+    /* —— 命中测试：鼠标悬停 / 点中了哪颗星球 —— */
+    var screen = [];   // 每帧记录星球投影坐标
+    function pick(mx, my) {
+      var found = null, bestD = 30;
+      for (var i = 0; i < screen.length; i++) {
+        var s = screen[i];
+        var d = Math.sqrt((s.x - mx) * (s.x - mx) + (s.y - my) * (s.y - my));
+        if (d < Math.max(18, s.rad + 10) && d < bestD) { bestD = d; found = s; }
+      }
+      return found;
+    }
+    function hoverTest(e) {
+      var rect = cv.getBoundingClientRect();
+      hovered = pick(e.clientX - rect.left, e.clientY - rect.top);
+      cv.style.cursor = hovered ? "pointer" : "";
+      if (!tip) return;
+      if (hovered) {
+        tip.textContent = hovered.name;
+        tip.style.left = hovered.x + "px";
+        tip.style.top = hovered.y + "px";
+        tip.classList.add("show");
+      } else {
+        tip.classList.remove("show");
+      }
+    }
+
+    function project(p, ang) {
+      var rr = p.r * (1 + 0.34 * scatter);   /* 打散时轨道整体外扩（幅度控制在不飞出画面） */
+      var x0 = rr * Math.cos(ang);
+      var z0 = rr * Math.sin(ang);
+      var y1 = -z0 * Math.sin(p.inc);
+      var z1 = z0 * Math.cos(p.inc);
+      /* 打散：额外位移 */
+      x0 += p.sx * 95 * scatter;
+      y1 += p.sy * 80 * scatter;
+      z1 += p.sz * 95 * scatter;
+      /* yaw */
+      var cy = Math.cos(yaw), sy = Math.sin(yaw);
+      var x2 = x0 * cy + z1 * sy;
+      var z2 = -x0 * sy + z1 * cy;
+      /* pitch */
+      var cp = Math.cos(pitch), sp = Math.sin(pitch);
+      var y2 = y1 * cp - z2 * sp;
+      var z3 = y1 * sp + z2 * cp;
+      /* 透视 */
+      var fov = 900;
+      var persp = fov / (fov + z3);
+      return {
+        x: W / 2 + x2 * persp * zoom,
+        y: H / 2 + y2 * persp * zoom,
+        z: z3,
+        rad: Math.max(1.6, p.size * persp * zoom),
+        persp: persp
+      };
+    }
+
+    var visible = true;
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; },
+        { threshold: 0.02 }).observe(stage);
+    }
+
+    function frame() {
+      window.requestAnimationFrame(frame);
+      if (!visible) return;
+      t += 0.016;
+      /* 惯性趋近 + 自转 */
+      if (spinning && !dragging) targetYaw += 0.0022;
+      yaw += (targetYaw - yaw) * 0.12;
+      pitch += (targetPitch - pitch) * 0.12;
+      scatter += (scatterTarget - scatter) * 0.045;
+
+      ctx.clearRect(0, 0, W, H);
+
+      /* 轨道（先画，压在星球下面） */
+      ctx.lineWidth = 1;
+      for (var k = 0; k < PLANETS.length; k++) {
+        var pl = PLANETS[k];
+        var first = null, started = false;
+        ctx.beginPath();
+        for (var s2 = 0; s2 <= 60; s2++) {
+          var a2 = (s2 / 60) * Math.PI * 2;
+          var pt = project(pl, a2);
+          if (!started) { ctx.moveTo(pt.x, pt.y); started = true; first = pt; }
+          else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.strokeStyle = "rgba(63,96,140," + (0.20 * (1 - scatter * 0.7)).toFixed(3) + ")";
+        ctx.stroke();
+      }
+
+      /* 星球投影 + 深度排序 */
+      screen = [];
+      var list = PLANETS.map(function (pl) {
+        var ang = pl.phase + t * pl.speed * pl.dir * (1 + scatter * 0.5);
+        var pt = project(pl, ang);
+        pt.name = pl.name; pt.color = pl.color;
+        return pt;
+      }).sort(function (a, b) { return b.z - a.z; });
+
+      for (var m = 0; m < list.length; m++) {
+        var q = list[m];
+        screen.push(q);
+        var isHover = hovered && hovered.name === q.name;
+        /* 光晕 */
+        var g2 = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, q.rad * (isHover ? 4.2 : 3));
+        g2.addColorStop(0, hexA(q.color, isHover ? 0.42 : 0.26));
+        g2.addColorStop(0.4, hexA(q.color, 0.10));
+        g2.addColorStop(1, hexA(q.color, 0));
+        ctx.fillStyle = g2;
+        ctx.beginPath(); ctx.arc(q.x, q.y, q.rad * (isHover ? 4.2 : 3), 0, Math.PI * 2); ctx.fill();
+        /* 球体 */
+        var body = ctx.createRadialGradient(q.x - q.rad * 0.35, q.y - q.rad * 0.35, q.rad * 0.1, q.x, q.y, q.rad);
+        body.addColorStop(0, "#FFFFFF");
+        body.addColorStop(0.45, q.color);
+        body.addColorStop(1, shade(q.color, -0.34));
+        ctx.fillStyle = body;
+        ctx.beginPath(); ctx.arc(q.x, q.y, q.rad, 0, Math.PI * 2); ctx.fill();
+        /* 悬停光圈 */
+        if (isHover) {
+          ctx.strokeStyle = "rgba(31,58,95,.5)";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(q.x, q.y, q.rad + 7, 0, Math.PI * 2); ctx.stroke();
+        }
+      }
+
+      /* 中心：我的小星球 */
+      var cx = W / 2, cy = H / 2;
+      var pulse = 1 + Math.sin(t * 1.5) * 0.05;
+      var coreR = (26 + 6 * Math.sin(t * 1.5)) * zoom * (1 - 0.25 * scatter);
+      var halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR * 4.6);
+      halo.addColorStop(0, "rgba(255,207,132,.52)");
+      halo.addColorStop(0.32, "rgba(255,186,104,.20)");
+      halo.addColorStop(1, "rgba(255,186,104,0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(cx, cy, coreR * 4.6, 0, Math.PI * 2); ctx.fill();
+
+      var core = ctx.createRadialGradient(cx - coreR * 0.3, cy - coreR * 0.3, coreR * 0.1, cx, cy, coreR);
+      core.addColorStop(0, "#FFF6E2");
+      core.addColorStop(0.45, "#FFC86B");
+      core.addColorStop(1, "#DE8B37");
+      ctx.fillStyle = core;
+      ctx.beginPath(); ctx.arc(cx, cy, coreR, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = "rgba(88,50,10,.9)";
+      ctx.font = "600 " + Math.round(12 * pulse) + "px \"PingFang SC\", \"Microsoft YaHei\", sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("我", cx, cy);
+    }
+
+    /* 颜色工具：#RRGGBB -> rgba / 明暗 */
+    function hexA(hex, a) {
+      var c = parse(hex);
+      return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")";
+    }
+    function shade(hex, amt) {
+      var c = parse(hex);
+      return "rgb(" + c.map(function (v) {
+        return Math.max(0, Math.min(255, Math.round(v + 255 * amt)));
+      }).join(",") + ")";
+    }
+    function parse(hex) {
+      var s = hex.replace("#", "");
+      return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16)];
+    }
+
+    frame();
+  })();
+
+  /* ========== 顶部导航：短标题高亮跟随滚动 ========== */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".head-nav a"));
+  var navSections = ["home", "avatar", "projects", "skills", "work", "hobbies", "world"].map(function (id) {
+    return document.getElementById(id);
   });
-  audio.addEventListener("error", function () {
-    stopSpin();
-    markRow(-1);
-    setBtnLabel("▶ 点唱片播放");
-    setNowLabel("播放失败，请稍后再试");
-  });
 
-  var randomBtn = document.getElementById("randomPlay");
-  /* 旧直接绑定已由 modalBody 事件委托替代（Hobby 卡片点击触发 modal）*/
-  Array.prototype.forEach.call(document.querySelectorAll("#songList [data-song-row]"), function (row) {
-    /* 占位保留：直接绑定仍生效，但实际推荐走 modalBody 委托 */
-    row.addEventListener("click", function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      var i = parseInt(row.getAttribute("data-song-row"), 10);
-      playSong(i);
+  function updateHeadNav() {
+    var probe = window.scrollY + window.innerHeight * 0.3;
+    var current = 0;
+    navSections.forEach(function (sec, i) {
+      if (sec && sec.offsetTop <= probe) current = i;
     });
+    navLinks.forEach(function (a, i) { a.classList.toggle("active", i === current); });
+  }
+
+  var navTicker = false;
+  window.addEventListener("scroll", function () {
+    if (navTicker) return;
+    navTicker = true;
+    window.requestAnimationFrame(function () {
+      navTicker = false;
+      updateHeadNav();
+    });
+  }, { passive: true });
+
+  updateHeadNav();
+  window.addEventListener("load", updateHeadNav);
+  window.addEventListener("hashchange", function () {
+    window.requestAnimationFrame(updateHeadNav);
   });
 </script>
 </body>
