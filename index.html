@@ -1327,7 +1327,7 @@
    *             | "zhipu"（智谱 GLM，glm-4-flash 免费）
    *             | "moonshot"（Kimi）
    *             | "openai"
-   *   apiKey   —— 你的 API Key，例如 "sk-xxxxxxxx"
+   *   apiKey   —— 保持留空！公开仓库里不要写 Key，改用浏览器 localStorage 保存
    *   model    —— 留空即可，自动用该服务商默认模型
    *
    * 未填 Key 时会自动尝试浏览器 localStorage 里的 "sjr_llm_key"，
@@ -1335,7 +1335,7 @@
    * ============================================================ */
   var LLM_CONFIG = {
     provider: "deepseek",   // deepseek / zhipu / moonshot / openai
-    apiKey:   "sk-3a585fe95e69405f8f9c57a8af005116",           // ← 在这里粘贴你的 Key（首次访问后用浏览器控制台输入 localStorage.setItem('sjr_llm_key','sk-你的Key')）
+    apiKey:   "",           // 刻意留空：Key 不再写进代码。需要时用浏览器控制台执行 localStorage.setItem('sjr_llm_key','sk-你的Key')
     model:    "deepseek-chat"            // 留空使用默认模型
   };
   var LLM_ENDPOINTS = {
